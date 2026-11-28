@@ -3,9 +3,7 @@
     padding: 0;
     box-sizing: border-box;
 }
-
 body {
-    font-family: Arial, sans-serif;
     background: #f8eeee;
     color: #a30e0e;
     padding: 0;
@@ -110,6 +108,7 @@ main {
 }
 
 #profil-brise p {
+    font-family: "Poppins", sans-serif;
     color: #222;
     font-size: 20px;
     line-height: 1.4;
