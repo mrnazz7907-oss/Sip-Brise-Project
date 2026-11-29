@@ -69,45 +69,46 @@
 }
 
 /* PRODUK BARU */
-main > section:nth-of-type(2),
-main > section:nth-of-type(3),
+.hero-produk,
+.hero-menu,
 #lokasi {
     margin: 15px 0;
     padding: 25px;
     border-radius: 20px;
 }
 
-main > section:nth-of-type(2) {
+.hero-produk {
     background: #fff8f5;
 }
 
-main > section:nth-of-type(2) h2 {
+.hero-produk h2 {
     margin-bottom: 25px;
     color: #222;
     font-size: 25px;
     text-decoration: underline;
 }
 
-main > section:nth-of-type(2) > div {
-    display: flex;
-    justify-content: space-between;
+.hero-produk div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
-main > section:nth-of-type(2) img {
-    width: 32%;
+.hero-produk img {
+    display: block;
+    width: 100%;
     height: 300px;
     object-fit: cover;
     border-radius: 15px;
 }
 
 /* BRISE MENU */
-main > section:nth-of-type(3) {
+.hero-menu {
     text-align: center;
     background: #e8ddc8;
 }
 
-main > section:nth-of-type(3) h2 {
+.hero-menu h2 {
     margin-bottom: 30px;
     color: #a30e0e;
     font-family: Georgia, serif;
@@ -115,32 +116,32 @@ main > section:nth-of-type(3) h2 {
     text-decoration: underline;
 }
 
-main > section:nth-of-type(3) > div {
+.hero-menu > div {
     display: flex;
     gap: 25px;
 }
 
-main > section:nth-of-type(3) article {
+.hero-menu article {
     flex: 1;
 }
 
-main > section:nth-of-type(3) article img {
+.hero-menu article img {
     width: 100%;
     height: 250px;
     object-fit: cover;
     border-radius: 15px;
 }
 
-main > section:nth-of-type(3) article h3 {
+.hero-menu article h3 {
     margin-top: 15px;
     font-size: 20px;
 }
 
-main > section:nth-of-type(3) article:nth-child(2) a {
+.hero-menu article:nth-child(2) a {
     color: #08752b;
 }
 
-main > section:nth-of-type(3) article a {
+.hero-menu article a {
     text-decoration: underline;
 }
 
@@ -211,6 +212,9 @@ footer {
 }
 
 @media (max-width: 600px) {
+    body > main {
+        padding: 16px 12px;
+    }
     #hero-slider {
         padding: 18px;
         min-height: auto;
@@ -220,5 +224,77 @@ footer {
         flex-direction: column;
         align-items: stretch;
         gap: 18px;
+    }
+    .slide-item > div:last-child {
+        width: 100%;
+    }
+    .slide-item h1 {
+        margin: 10px 0;
+        font-size: 24px;
+    }
+    .slide-item img {
+        height: 190px;
+        border-radius: 12px;
+    }
+    .slide-item button {
+        margin: 5px;
+    }
+    .hero-produk,
+    .hero-menu,
+    #lokasi {
+        margin: 12px 0;
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .hero-produk h2 {
+        margin-bottom: 16px;
+        font-size: 21px;
+    }
+
+   .hero-produk div {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .hero-produk img {
+        height: 210px;
+        border-radius: 12px;
+        margin: 5px 0;
+    }
+
+    .hero-menu h2 {
+        margin-bottom: 18px;
+        font-size: 24px;
+    }
+
+    .hero-menu > div {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .hero-menu article img {
+        height: 200px;
+        border-radius: 12px;
+    }
+
+    .hero-menu article h3 {
+        margin-top: 10px;
+        font-size: 18px;
+    }
+
+    #lokasi {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    #lokasi img {
+        height: 200px;
+        border-radius: 14px;
+    }
+
+    #lokasi li {
+        font-size: 14px;
     }
 }
