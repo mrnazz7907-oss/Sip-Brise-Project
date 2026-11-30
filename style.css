@@ -464,6 +464,24 @@ footer nav button:hover {
     text-decoration: underline;
 }
 
+.site-footer .footer-copyright {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 22px;
+    color: #000000;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    text-align: left;
+}
+
+.site-footer .footer-copyright a {
+    color: #000000;
+    text-decoration: underline;
+}
+
+.site-footer .footer-copyright a:hover {
+    color: var(--maroon);
+}
 
 /* =====================================
    14. PESAN HASIL PENCARIAN
@@ -835,4 +853,12 @@ footer nav button:hover {
         margin-top: 16px;
         width: 75px;
     }
+    .footer-copyright {
+        padding: 12px 12px;
+    }
+
+    .footer-copyright p {
+        font-size: 12px;
+    }
+
 }
