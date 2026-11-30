@@ -130,17 +130,31 @@
     height: 250px;
     object-fit: cover;
     border-radius: 15px;
+    transition: transform 0.4s ease;
+}
+.hero-menu article img:hover {
+    transform: scale(1.04);
 }
 
 .hero-menu article h3 {
     margin-top: 15px;
     font-size: 20px;
 }
+.hero-menu article a {
+    color: #9E2C2C;
+    transition: color 0.3s ease;
+}
+
+.hero-menu article a:hover {
+    color: #471212; 
+}
 
 .hero-menu article:nth-child(2) a {
     color: #08752b;
 }
-
+.hero-menu article:nth-child(2) a:hover {
+    color:#043f17
+}
 .hero-menu article a {
     text-decoration: underline;
 }
