@@ -853,11 +853,9 @@ footer nav button:hover {
         margin-top: 16px;
         width: 75px;
     }
-    .footer-copyright {
+    .site-footer .footer-copyright {
+        grid-row: 8;
         padding: 12px 12px;
-    }
-
-    .footer-copyright p {
         font-size: 12px;
     }
 
