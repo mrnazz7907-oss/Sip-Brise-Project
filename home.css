@@ -310,38 +310,6 @@
     line-height: 1.5;
 }
 
-/* FOOTER */
-footer {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 20px;
-    margin-top: 15px;
-    padding: 15px;
-    background: white;
-    border-top: 1px solid #aaa;
-}
-
-.footer-brand h2 {
-    color: #a71919;
-    font-size: 30px;
-}
-
-.footer-column h4 {
-    margin-bottom: 10px;
-    color: #a71919;
-    font-size: 16px;
-}
-
-.footer-column nav ul {
-    display: block;
-    list-style: none;
-}
-
-.footer-column nav li {
-    margin-bottom: 7px;
-}
-
 @media (max-width: 600px) {
     body > main {
         padding: 16px 12px;
