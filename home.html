@@ -44,8 +44,16 @@
 
 <main>
 
-    <section id="hero-slider">
+    <section id="hero-slider" class="carousel slide" data-bs-ride="carousel">
 
+        <div class="carousel-indicators">
+        <button type="button" data-bs-target="#hero-slider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#hero-slider" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#hero-slider" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+
+        <div class="carousel-inner">
+        <div class="carousel-item active">
         <div class="slide-item">
             <div>
                 <p><small>NEW ARRIVAL</small></p>
@@ -65,7 +73,8 @@
                 <img src="images/kopi.hangat.png" alt="Secangkir kopi panas">
             </div>
         </div>
-
+        </div>
+        <div class="carousel-item">
         <div class="slide-item">
             <div>
                 <p><small>FRESHLY BAKED</small></p>
@@ -85,7 +94,9 @@
                 <img src="images/roti.png" alt="Roti Croissant">
             </div>
         </div>
+        </div>
 
+        <div class="carousel-item">
         <div class="slide-item">
             <div>
                 <p><small>BREWED SLOW</small></p>
@@ -105,6 +116,15 @@
                 <img src="images/kopi.dingin.png" alt="Es kopi cold brew">
             </div>
         </div>
+        </div>
+        </div>
+        
+        <button class="carousel-control-prev" type="button" data-bs-target="#hero-slider" data-bs-slide="prev" aria-label="Slide sebelumnya">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#hero-slider" data-bs-slide="next" aria-label="Slide berikutnya">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
 
     </section>
 
@@ -297,5 +317,6 @@
 <!-- ANIMASI WEBSITE -->
 <script src="animation.js"></script>
 <script src="search.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
