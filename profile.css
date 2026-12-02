@@ -1,4 +1,4 @@
-        * {
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -123,7 +123,7 @@ main {
 }
 
 #konten-slider {
-    padding: 12px 17px 10px;
+    padding: 12px 17px 14px;
     background: white;
     border-radius: 15px;
     overflow: hidden;
@@ -139,17 +139,132 @@ main {
 
 .slider-container {
     display: flex;
-    gap: 18px;
+    align-items: center;
+    gap: 16px;
     overflow-x: auto;
-    padding-bottom: 0;
+    padding-bottom: 6px;
 }
 
-.slider-image {
-    flex: 0 0 240px;
-    width: 240px;
-    height: 110px;
+.reel-thumb-card {
+    position: relative;
+    flex: 0 0 210px;
+    width: 210px;
+    height: 130px;
+    padding: 0;
+    border: 1px solid rgba(163, 14, 14, 0.25);
+    border-radius: 14px;
+    background: #fff8f5;
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reel-thumb-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(163, 14, 14, 0.15);
+}
+
+.reel-thumb-img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+    display: block;
+}
+
+.reel-play-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(163, 14, 14, 0.88);
+    color: #fff;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 2px;
+}
+
+.reel-thumb-label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 5px 10px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+    color: #fff;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#reel-popup {
+    width: 92%;
+    max-width: 420px;
+    max-height: 88vh;
+    margin: auto;
+    padding: 18px 20px;
+    color: #8f1010;
+    background: #fff8f5;
+    border: 1px solid rgba(163, 14, 14, 0.25);
     border-radius: 16px;
+    overflow-y: auto;
+}
+
+#reel-popup::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.reel-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.reel-popup-header h3 {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: normal;
+    color: #a30e0e;
+}
+
+#close-reel-popup {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: #a30e0e;
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.reel-popup-body blockquote.instagram-media {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+}
+
+.reel-popup-footer {
+    margin-top: 12px;
+    text-align: center;
+}
+
+#reel-external-link {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 8px;
+    background: #a30e0e;
+    color: #fff;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
 }
 
 footer {
@@ -350,11 +465,31 @@ footer nav button {
         overflow-x: auto;
     }
 
-    .slider-image {
-        flex: 0 0 120px;
-        width: 120px;
-        height: 65px;
+    .reel-thumb-card {
+        flex: 0 0 135px;
+        width: 135px;
+        height: 85px;
         border-radius: 9px;
+    }
+
+    .reel-play-badge {
+        width: 26px;
+        height: 26px;
+        font-size: 10px;
+    }
+
+    .reel-thumb-label {
+        padding: 3px 6px;
+        font-size: 9px;
+    }
+
+    #reel-popup {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .reel-popup-header h3 {
+        font-size: 15px;
     }
 
     footer {

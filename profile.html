@@ -34,27 +34,46 @@
         </header>
         <hr> <!--Garis pembatas-->
         <main>  <!--Main untuk menampilkan konten utama-->
-        <section id="profil-brise"> <!--Section untuk menampilkan bagian konten tertentu-->
-            <div>
-                <img src="images/profile.png" alt="Penampilan Luar Cafe Brise" width="400" /> <!--Gambar profil Cafe Brise-->
-            </div>
-            <div>
-            <h2>Tentang Brise</h2>
-            <p>Cafe dan tempat nongkrong baru di Jember yang mengusung konsep unik perpaduan kedai kopi dan jasa cuci kendaraan</p>
-            <br>
-            <h3>Fasilitas</h3>
-            <p>Tersedia koneksi Wi-Fi yang lancar, banyak pilihan colokan listrik, serta fasilitas meeting room (pilihan tipe Unicast dan Multicast)</p>
-            </div>
-        </section>
-        <section id="konten-slider">
-            <h2>Konten Brise</h2>
-            <div class="slider-container">
-                <img src="images/slider1.png" alt="Slider 1" class="slider-image" width="300"/>
-                <img src="images/slider2.png" alt="Slider 2" class="slider-image" width="300"/>
-                <img src="images/slider3.png" alt="Slider 3" class="slider-image" width="300"/>
-                <img src="images/slider4.png" alt="Slider 4" class="slider-image" width="300"/>
-            </div>
-        </section>
+            <section id="profil-brise"> <!--Section untuk menampilkan bagian konten tertentu-->
+                <div>
+                    <img src="images/profile.png" alt="Penampilan Luar Cafe Brise" width="400" /> <!--Gambar profil Cafe Brise-->
+                </div>
+                <div>
+                    <h2>Tentang Brise</h2>
+                    <p>Cafe dan tempat nongkrong baru di Jember yang mengusung konsep unik perpaduan kedai kopi dan jasa cuci kendaraan</p>
+                    <br>
+                    <h3>Fasilitas</h3>
+                    <p>Tersedia koneksi Wi-Fi yang lancar, banyak pilihan colokan listrik, serta fasilitas meeting room (pilihan tipe Unicast dan Multicast)</p>
+                </div>
+            </section>
+            <section id="konten-slider">
+                <h2>Konten Brise</h2>
+                <div class="slider-container">
+                    <button type="button" class="reel-thumb-card" data-permalink="https://www.instagram.com/reel/DgT8230TvTb/?utm_source=ig_embed&amp;utm_campaign=loading" data-title="Konten BRISE #1">
+                        <img src="images/slider1.png" alt="Pratinjau Konten BRISE 1" class="reel-thumb-img">
+                        <span class="reel-play-badge" aria-hidden="true">&#9654;</span>
+                        <span class="reel-thumb-label">Konten #1</span>
+                    </button>
+
+                    <button type="button" class="reel-thumb-card" data-permalink="https://www.instagram.com/reel/DgSxxjpTAY0/?utm_source=ig_embed&amp;utm_campaign=loading" data-title="Konten BRISE #2">
+                        <img src="images/slider2.png" alt="Pratinjau Konten BRISE 2" class="reel-thumb-img">
+                        <span class="reel-play-badge" aria-hidden="true">&#9654;</span>
+                        <span class="reel-thumb-label">Konten #2</span>
+                    </button>
+
+                    <button type="button" class="reel-thumb-card" data-permalink="https://www.instagram.com/reel/DgP_1dxz0ab/?utm_source=ig_embed&amp;utm_campaign=loading" data-title="Konten BRISE #3">
+                        <img src="images/slider3.png" alt="Pratinjau Konten BRISE 3" class="reel-thumb-img">
+                        <span class="reel-play-badge" aria-hidden="true">&#9654;</span>
+                        <span class="reel-thumb-label">Konten #3</span>
+                    </button>
+
+                    <button type="button" class="reel-thumb-card" data-permalink="https://www.instagram.com/reel/DfwoGZVT1j8/?utm_source=ig_embed&amp;utm_campaign=loading" data-title="Konten BRISE #4">
+                        <img src="images/slider4.png" alt="Pratinjau Konten BRISE 4" class="reel-thumb-img">
+                        <span class="reel-play-badge" aria-hidden="true">&#9654;</span>
+                        <span class="reel-thumb-label">Konten #4</span>
+                    </button>
+                </div>
+            </section>
         </main>
         <hr> <!--Garis pembatas-->
         <footer class="site-footer">
@@ -90,6 +109,18 @@
                 &copy;2026BRISE. All rights reserved.&bull;<a href="#">Terms and Conditions</a>&bull;<a href="#">Privacy Policy</a>
             </p>
         </footer>
+
+        <!-- Popup pemutar embed Instagram saat kartu slider diklik -->
+        <dialog id="reel-popup" aria-labelledby="reel-popup-title">
+            <div class="reel-popup-header">
+                <h3 id="reel-popup-title">Konten BRISE</h3>
+                <button type="button" id="close-reel-popup" aria-label="Tutup popup">&times;</button>
+            </div>
+            <div id="reel-popup-body" class="reel-popup-body"></div>
+            <div class="reel-popup-footer">
+                <a id="reel-external-link" href="#" target="_blank" rel="noopener noreferrer">Buka di Instagram</a>
+            </div>
+        </dialog>
 
         <!-- Elemen ini menjadi pop-up karena memiliki atribut popover. -->
         <!-- Nilai id harus sama dengan nilai popovertarget pada tombol Layanan. -->
@@ -171,5 +202,68 @@
         <script src="search.js"></script>
         <script src="layananpopup.js"></script>
         <script src="animation.js"></script>
+        <script async src="//www.instagram.com/embed.js"></script>
+        <script>
+            (function () {
+                const popup = document.getElementById("reel-popup");
+                const popupBody = document.getElementById("reel-popup-body");
+                const popupTitle = document.getElementById("reel-popup-title");
+                const externalLink = document.getElementById("reel-external-link");
+                const closeBtn = document.getElementById("close-reel-popup");
+                const cards = document.querySelectorAll(".reel-thumb-card");
+
+                if (!popup || !popupBody || !closeBtn) return;
+
+                function renderReelEmbed(permalink) {
+                    popupBody.innerHTML = `
+                        <blockquote class="instagram-media" data-instgrm-permalink="${permalink}" data-instgrm-version="14">
+                            <a href="${permalink}" target="_blank" rel="noopener noreferrer">Memuat video Instagram...</a>
+                        </blockquote>
+                    `;
+                    if (window.instgrm && window.instgrm.Embeds && typeof window.instgrm.Embeds.process === "function") {
+                        window.instgrm.Embeds.process();
+                    }
+                }
+
+                cards.forEach((card) => {
+                    card.addEventListener("click", () => {
+                        const permalink = card.getAttribute("data-permalink");
+                        const title = card.getAttribute("data-title") || "Konten BRISE";
+                        if (!permalink) return;
+
+                        popupTitle.textContent = title;
+                        externalLink.href = permalink;
+                        renderReelEmbed(permalink);
+
+                        if (typeof popup.showModal === "function") {
+                            popup.showModal();
+                        } else {
+                            popup.setAttribute("open", "");
+                        }
+                    });
+                });
+
+                function closePopup() {
+                    popupBody.innerHTML = "";
+                    if (typeof popup.close === "function") {
+                        popup.close();
+                    } else {
+                        popup.removeAttribute("open");
+                    }
+                }
+
+                closeBtn.addEventListener("click", closePopup);
+
+                popup.addEventListener("click", (event) => {
+                    if (event.target === popup) {
+                        closePopup();
+                    }
+                });
+
+                popup.addEventListener("cancel", () => {
+                    popupBody.innerHTML = "";
+                });
+            })();
+        </script>
     </body>
 </html>
