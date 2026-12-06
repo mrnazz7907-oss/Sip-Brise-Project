@@ -43,7 +43,7 @@ const message = `Halo Brise, saya ingin memesan ${name} dengan harga ${price}.`;
 
 // Membuka WhatsApp
 orderButton.href =
-    "https://wa.me/6281228236144?text=" + encodeURIComponent(message);
+    "https://wa.me/6285151947909?text=" + encodeURIComponent(message);
 
 orderButton.target = "_blank";
 orderButton.rel = "noopener noreferrer";
