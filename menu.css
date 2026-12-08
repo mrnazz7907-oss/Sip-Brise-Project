@@ -370,22 +370,30 @@
     overflow-y: auto;
 }
 
+
+/* JUDUL NAMA PRODUK */
+
 .product-popup-text h2 {
     font-family: Georgia, serif;
-    font-size: clamp(24px, 7vw, 36px);
+
+    font-size: 24px;
+    line-height: 1.2;
 
     color: #000;
 
-    margin: 0 0 20px;
-    text-decoration: none;
+    height: 65px;
+    box-sizing: border-box;
 
-    overflow-wrap: anywhere;
+    margin: 0 0 5px;
+
+    overflow-wrap: normal;
+    word-break: normal;
 }
 
 .product-popup-text p {
     font-family: Arial, sans-serif;
     font-size: 18px;
-    line-height: 1.4;
+    line-height: 1.2;
 
     color: #111;
 
@@ -472,6 +480,8 @@
 
         padding: 12px 12px 0;
         margin-top: 14px;
+        /* Mencegah area memanjang */
+        flex: 0 0 auto;
     }
 
     .product-popup-image {
@@ -484,9 +494,16 @@
     }
 
     .product-popup-text h2 {
-        font-size: 24px;
-        margin-bottom: 14px;
-    }
+     
+    font-size: 18px;
+    line-height: 1.2;
+
+    height: 45px;
+    margin-bottom: 8px;
+
+    overflow-wrap: normal;
+    word-break: normal;
+}
 
     .product-popup-text p {
         font-size: 14px;
@@ -522,6 +539,19 @@
     border-radius: 15px;
     padding: 20px;
     overflow-y: auto;
+}
+/* RESPONSIVE POPUP KHUSUS HP */
+@media (max-width: 480px) {
+
+    #product-popup {
+        height: auto;
+        max-height: 85vh;
+        padding: 10px;
+
+        padding: 0;
+        overflow-y: auto;
+    }
+
 }
 
 /* Background popup */
